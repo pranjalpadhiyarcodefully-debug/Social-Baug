@@ -1,0 +1,3 @@
+# Block all public web access to enquiry data files
+# PHP can still read/write from the server side
+Deny from all
