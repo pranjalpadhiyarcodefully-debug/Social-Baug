@@ -8,12 +8,42 @@ import festive from "@/assets/exp-festive.jpg";
 import { GoldDivider } from "./Ornaments";
 
 const items = [
-  { img: wedding, tag: "01", title: "Weddings & Private Celebrations", desc: "Ceremonies and receptions designed around the story of two people." },
-  { img: concert, tag: "02", title: "Live Music & Intimate Concerts", desc: "Acoustic sets and small-format shows under open skies." },
-  { img: cultural, tag: "03", title: "Cultural & Experiential Shows", desc: "Classical, contemporary and folk performances staged with intent." },
-  { img: festive, tag: "04", title: "Festive & Community Gatherings", desc: "Seasonal celebrations that bring people together around tradition." },
-  { img: corporate, tag: "05", title: "Corporate & Brand Showcases", desc: "Considered experiences for launches, retreats and premieres." },
-  { img: dining, tag: "06", title: "Food-led Events & Curated Dining", desc: "Chef tables, tasting menus and long-table dinners in the garden." },
+  {
+    img: wedding,
+    tag: "01",
+    title: "Weddings & Private Celebrations",
+    desc: "Ceremonies and receptions designed around the story of two people.",
+  },
+  {
+    img: concert,
+    tag: "02",
+    title: "Live Music & Intimate Concerts",
+    desc: "Acoustic sets and small-format shows under open skies.",
+  },
+  {
+    img: cultural,
+    tag: "03",
+    title: "Cultural & Experiential Shows",
+    desc: "Classical, contemporary and folk performances staged with intent.",
+  },
+  {
+    img: festive,
+    tag: "04",
+    title: "Festive & Community Gatherings",
+    desc: "Seasonal celebrations that bring people together around tradition.",
+  },
+  {
+    img: corporate,
+    tag: "05",
+    title: "Corporate & Brand Showcases",
+    desc: "Considered experiences for launches, retreats and premieres.",
+  },
+  {
+    img: dining,
+    tag: "06",
+    title: "Food-led Events & Curated Dining",
+    desc: "Chef tables, tasting menus and long-table dinners in the garden.",
+  },
 ];
 
 export function Experiences() {
@@ -54,6 +84,7 @@ export function Experiences() {
                   src={item.img}
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   width={1200}
                   height={900}
                   className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"

@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
@@ -9,11 +8,7 @@ import { Closing } from "@/components/site/Closing";
 import { Contact } from "@/components/site/Contact";
 import { MasterBackground } from "@/components/site/MasterBackground";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-function Index() {
+function App() {
   return (
     <main className="relative text-ivory">
       <MasterBackground />
@@ -28,3 +23,5 @@ function Index() {
     </main>
   );
 }
+
+export default App;

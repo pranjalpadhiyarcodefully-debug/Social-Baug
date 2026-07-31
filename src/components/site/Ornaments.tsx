@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 
+import logo from "@/assets/social-baug-logo.png";
+
 export function GoldDivider({ label }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-4 my-8">
@@ -10,9 +12,15 @@ export function GoldDivider({ label }: { label?: string }) {
         transition={{ duration: 1.1, ease: "easeOut" }}
         className="h-px w-24 md:w-40 origin-right bg-gradient-to-l from-gold to-transparent"
       />
-      <span className="font-devanagari text-gold text-lg select-none">
-        {label ?? "❦"}
-      </span>
+      {label ? (
+        <span className="font-devanagari text-gold text-lg select-none">{label}</span>
+      ) : (
+        <img
+          src={logo}
+          alt="Tree icon"
+          className="w-5 h-5 object-contain brightness-150 contrast-125 drop-shadow-[0_0_2px_rgba(201,162,75,0.8)]"
+        />
+      )}
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}

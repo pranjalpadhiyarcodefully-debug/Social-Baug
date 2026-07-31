@@ -1,96 +1,53 @@
-@import "tailwindcss" source(none);
-@source "../src";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-display: "Playfair Display", ui-serif, Georgia, serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-devanagari: "Tiro Devanagari Hindi", "Cormorant Garamond", serif;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  /* Brand tokens */
-  --color-forest: var(--forest);
-  --color-forest-deep: var(--forest-deep);
-  --color-emerald: var(--emerald);
-  --color-gold: var(--gold);
-  --color-gold-bright: var(--gold-bright);
-  --color-gold-dark: var(--gold-dark);
-  --color-ivory: var(--ivory);
-  --color-cream: var(--cream);
-  --color-sage: var(--sage);
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --radius: 0.5rem;
 
   /* Brand palette */
-  --forest-deep: oklch(0.24 0.04 155);
-  /* #0F2D22 */
-  --forest: oklch(0.27 0.045 155);
-  /* #123527 */
-  --emerald: oklch(0.34 0.06 160);
-  /* #1B4332 */
-  --gold: oklch(0.75 0.12 85);
-  /* #C9A24B */
-  --gold-bright: oklch(0.85 0.13 88);
-  /* #E8C97A */
-  --gold-dark: oklch(0.62 0.13 78);
-  /* #B8860B */
-  --ivory: oklch(0.975 0.015 85);
-  /* #FBF6EC */
-  --cream: oklch(0.945 0.024 82);
-  /* #F3ECDD */
-  --sage: oklch(0.92 0.02 130);
-  /* #E4E9DD */
+  --forest-deep: 15 45 34;
+  --forest: 18 53 39;
+  --emerald: 27 67 50;
+  --gold: 201 162 75;
+  --gold-bright: 232 201 122;
+  --gold-dark: 184 134 11;
+  --ivory: 251 246 236;
+  --cream: 243 236 221;
+  --sage: 228 233 221;
 
   /* Shadcn-mapped defaults (light editorial base) */
-  --background: var(--ivory);
-  --foreground: oklch(0.22 0.03 155);
-  --card: var(--cream);
-  --card-foreground: oklch(0.22 0.03 155);
-  --popover: var(--ivory);
-  --popover-foreground: oklch(0.22 0.03 155);
-  --primary: var(--forest-deep);
-  --primary-foreground: var(--ivory);
-  --secondary: var(--sage);
-  --secondary-foreground: var(--forest-deep);
-  --muted: var(--cream);
-  --muted-foreground: oklch(0.42 0.02 155);
-  --accent: var(--gold);
-  --accent-foreground: var(--forest-deep);
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: var(--ivory);
-  --border: oklch(0.86 0.02 130);
-  --input: oklch(0.86 0.02 130);
-  --ring: var(--gold);
+  --background: rgb(var(--ivory));
+  --foreground: #1a2e23;
+  --card: rgb(var(--cream));
+  --card-foreground: #1a2e23;
+  --popover: rgb(var(--ivory));
+  --popover-foreground: #1a2e23;
+  --primary: rgb(var(--forest-deep));
+  --primary-foreground: rgb(var(--ivory));
+  --secondary: rgb(var(--sage));
+  --secondary-foreground: rgb(var(--forest-deep));
+  --muted: rgb(var(--cream));
+  --muted-foreground: #6b7c6f;
+  --accent: rgb(var(--gold));
+  --accent-foreground: rgb(var(--forest-deep));
+  --destructive: #ef4444;
+  --destructive-foreground: rgb(var(--ivory));
+  --border: #d1d9d6;
+  --input: #d1d9d6;
+  --ring: rgb(var(--gold));
+
+  /* Font families */
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-devanagari: "Tiro Devanagari Hindi", "Cormorant Garamond", serif;
+  --font-playwrite: "Playwrite NZ", cursive;
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
 
   html {
@@ -99,7 +56,7 @@
 
   body {
     background-color: transparent;
-    color: var(--color-foreground);
+    color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -114,34 +71,9 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--gold) 45%, transparent);
-    color: var(--forest-deep);
+    background: rgba(201, 162, 75, 0.45);
+    color: rgb(var(--forest-deep));
   }
-}
-
-@utility hairline {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold) 70%, transparent), transparent);
-}
-
-@utility text-gold-gradient {
-  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 55%, var(--gold-dark) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility paper-texture {
-  background-image:
-    radial-gradient(color-mix(in oklab, var(--gold) 10%, transparent) 1px, transparent 1px),
-    radial-gradient(color-mix(in oklab, var(--gold) 6%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px, 40px 40px;
-  background-position: 0 0, 12px 20px;
-}
-
-@utility forest-bg {
-  background: transparent;
-  position: relative;
 }
 
 @media (prefers-reduced-motion: reduce) {

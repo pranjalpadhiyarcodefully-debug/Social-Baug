@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import logo from "@/assets/frontpage_logo.png";
-import heroImg from "@/assets/hero-banyan.jpg";
 import { Fireflies } from "./Ornaments";
 
 export function Hero() {
@@ -14,7 +13,6 @@ export function Hero() {
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-
   return (
     <section
       id="top"
@@ -24,11 +22,7 @@ export function Hero() {
       {/* Light rays overlay */}
 
       {/* Light rays */}
-      <motion.div
-        style={{ y: y2 }}
-        className="pointer-events-none absolute inset-0"
-        aria-hidden
-      >
+      <motion.div style={{ y: y2 }} className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute -top-40 left-1/4 h-[120vh] w-[30vw] rotate-12 bg-gradient-to-b from-gold-bright/10 to-transparent blur-3xl" />
         <div className="absolute -top-40 right-1/5 h-[120vh] w-[25vw] -rotate-6 bg-gradient-to-b from-gold-bright/8 to-transparent blur-3xl" />
       </motion.div>
@@ -45,13 +39,14 @@ export function Hero() {
           alt="Social Baug — golden banyan tree logo on forest green"
           width={220}
           height={220}
-          initial={{ opacity: 0, scale: 0.6, filter: "blur(12px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          loading="eager"
+          decoding="async"
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-          className="h-56 w-56 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full object-cover ring-1 ring-gold/40 shadow-[0_0_60px_rgba(232,201,122,0.25)]"
+          style={{ filter: "sepia(0.3) saturate(0.78) brightness(0.93)" }}
+          className="h-56 w-56 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full object-cover ring-1 ring-gold/50 shadow-[0_0_80px_rgba(201,162,75,0.4),0_0_40px_rgba(232,201,122,0.3)]"
         />
-
-
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -75,7 +70,6 @@ export function Hero() {
             Discover
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </a>
-
         </motion.div>
       </motion.div>
 

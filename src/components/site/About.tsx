@@ -51,7 +51,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: i * 0.15 }}
-              className="text-lg md:text-xl md:leading-loose text-forest-deep/85 font-sans"
+              className="text-lg md:text-xl md:leading-loose text-forest-deep/85"
             >
               {p}
             </motion.p>
@@ -69,9 +69,8 @@ export function About() {
             "
           </span>
           <p className="font-serif italic text-2xl md:text-4xl text-forest-deep leading-relaxed">
-            The most memorable celebrations are not created by decoration alone —
-            they are created through atmosphere, emotion, food, music, nature and the
-            people who come together.
+            The most memorable celebrations are not created by decoration alone — they are created
+            through atmosphere, emotion, food, music, nature and the people who come together.
           </p>
           <span className="block text-6xl text-gold/40 font-display leading-none mt-1">"</span>
           <div className="mt-5 flex items-center justify-center gap-3 text-gold-dark">
@@ -84,4 +83,3 @@ export function About() {
     </section>
   );
 }
-

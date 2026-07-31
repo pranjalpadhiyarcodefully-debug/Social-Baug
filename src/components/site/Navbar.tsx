@@ -29,11 +29,11 @@ export function Navbar() {
   return (
     <>
       <header
-        className="fixed top-4 lg:top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 border shadow-2xl shadow-black/30 overflow-hidden rounded-[32px] lg:rounded-full"
+        className="fixed top-4 lg:top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 border shadow-2xl shadow-black/30 overflow-hidden rounded-[32px] lg:rounded-full glass-effect"
         style={{
           backgroundColor: "rgba(15,45,34,0.6)",
-          backdropFilter: scrolled ? "blur(12px)" : "blur(8px)",
-          WebkitBackdropFilter: scrolled ? "blur(12px)" : "blur(8px)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
           borderColor: scrolled ? "rgba(201,162,75,0.3)" : "rgba(201,162,75,0.15)",
           transition: "border-color 0.4s ease-out",
         }}
@@ -46,10 +46,14 @@ export function Navbar() {
               className="h-10 w-10 sm:h-12 sm:w-12 object-contain"
             />
             <div className="flex flex-col leading-tight justify-center items-center">
-              <span className="font-display text-gold-bright text-xs sm:text-sm tracking-[0.3em] pl-[0.3em]">SOCIAL</span>
+              <span className="font-display text-gold-bright text-xs sm:text-sm tracking-[0.3em] pl-[0.3em]">
+                SOCIAL
+              </span>
               <span className="flex items-center justify-between w-full mt-0.5 gap-2">
                 <span className="block h-px flex-grow bg-gradient-to-r from-transparent to-gold/80 rounded-full" />
-                <span className="font-display text-gold-gradient text-xs sm:text-sm tracking-[0.3em] pl-[0.3em]">BAUG</span>
+                <span className="font-display text-gold-bright text-xs sm:text-sm tracking-[0.3em] pl-[0.3em]">
+                  BAUG
+                </span>
                 <span className="block h-px flex-grow bg-gradient-to-l from-transparent to-gold/80 rounded-full" />
               </span>
             </div>
@@ -69,7 +73,7 @@ export function Navbar() {
           </nav>
 
           {/* Desktop Enquire Button */}
-          <div className="z-10 hidden lg:flex items-center">
+          <div className="z-10 hidden lg:flex items-center ml-auto">
             <a
               href="#contact"
               className="inline-flex items-center rounded-full border border-gold/60 px-5 py-2 text-xs xl:text-sm uppercase tracking-[0.2em] text-gold hover:bg-gold hover:text-forest-deep transition-all duration-300 shadow-sm hover:shadow-[0_0_15px_rgba(201,162,75,0.4)]"
@@ -128,7 +132,9 @@ export function Navbar() {
                   }}
                 >
                   <span>{l.label}</span>
-                  <span className="text-gold-bright opacity-0 group-hover:opacity-100 transition-opacity font-bold">→</span>
+                  <span className="text-gold-bright opacity-0 group-hover:opacity-100 transition-opacity font-bold">
+                    →
+                  </span>
                 </a>
               ))}
               <div

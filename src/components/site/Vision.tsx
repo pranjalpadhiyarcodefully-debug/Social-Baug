@@ -6,7 +6,13 @@ const pillars = [
     title: "Intimate Weddings",
     desc: "Ceremonies that feel personal, held under a canopy of greenery and warm light.",
     icon: (
-      <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <svg
+        viewBox="0 0 48 48"
+        className="h-8 w-8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      >
         <path d="M24 6c-4 8-14 10-14 20a14 14 0 0028 0c0-10-10-12-14-20z" />
         <path d="M24 26v14M18 34h12" />
       </svg>
@@ -16,7 +22,13 @@ const pillars = [
     title: "Soulful Concerts",
     desc: "Small-format music experiences where every note is close, honest and heard.",
     icon: (
-      <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <svg
+        viewBox="0 0 48 48"
+        className="h-8 w-8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      >
         <circle cx="18" cy="34" r="4" />
         <circle cx="34" cy="30" r="4" />
         <path d="M22 34V12l16-4v22" />
@@ -27,7 +39,13 @@ const pillars = [
     title: "Rooted Cultural Events",
     desc: "Traditions, stories and craft — reframed with modern care and calm attention.",
     icon: (
-      <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <svg
+        viewBox="0 0 48 48"
+        className="h-8 w-8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      >
         <path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" />
       </svg>
     ),
@@ -68,10 +86,10 @@ export function Vision() {
           transition={{ duration: 0.9 }}
           className="mx-auto max-w-2xl text-center text-lg text-ivory/75 leading-relaxed"
         >
-          Social Baug brings the openness of nature together with the comfort, detailing
-          and hospitality of a thoughtfully managed destination — a setting that complements
-          the environment rather than overpowering it. Step away from the noise of the city
-          and into something calm, authentic and full of character.
+          Social Baug brings the openness of nature together with the comfort, detailing and
+          hospitality of a thoughtfully managed destination — a setting that complements the
+          environment rather than overpowering it. Step away from the noise of the city and into
+          something calm, authentic and full of character.
         </motion.p>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">

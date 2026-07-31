@@ -5,18 +5,10 @@ import logo from "@/assets/social-baug-logo.png";
 
 const eventTypes = ["Wedding", "Concert", "Corporate", "Private Party", "Cultural Event", "Other"];
 
-function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="group block">
-      <span className="block text-xs uppercase tracking-[0.3em] text-gold/80 mb-2">
-        {label}
-      </span>
+      <span className="block text-xs uppercase tracking-[0.3em] text-gold/80 mb-2">{label}</span>
       {children}
     </label>
   );
@@ -35,13 +27,13 @@ export function Contact() {
           <div>
             <p className="text-xs uppercase tracking-[0.4em] text-gold">Enquire</p>
             <h2 className="mt-4 font-display text-4xl md:text-5xl leading-[1.05]">
-              Bringing people, nature and{" "}
-              <em className="italic text-gold-bright">celebration</em> together.
+              Bringing people, nature and <em className="italic text-gold-bright">celebration</em>{" "}
+              together.
             </h2>
             <GoldDivider />
             <p className="text-ivory/75 leading-relaxed max-w-md">
-              Tell us about your celebration. We craft each occasion around its purpose
-              and its people — share a few details and we'll be in touch.
+              Tell us about your celebration. We craft each occasion around its purpose and its
+              people — share a few details and we'll be in touch.
             </p>
             <div className="mt-10 space-y-4 text-sm text-ivory/80">
               <div>
@@ -63,7 +55,13 @@ export function Contact() {
                   href="https://instagram.com"
                   className="inline-flex items-center gap-2 hover:text-gold-bright transition-colors"
                 >
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
                     <rect x="3" y="3" width="18" height="18" rx="5" />
                     <circle cx="12" cy="12" r="4" />
                     <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
@@ -83,7 +81,11 @@ export function Contact() {
               e.preventDefault();
               setSent(true);
             }}
-            className="relative rounded-2xl border border-gold/20 bg-forest-deep/50 backdrop-blur-sm p-8 md:p-10 space-y-6"
+            className="relative rounded-2xl border border-gold/20 bg-forest-deep/50 p-8 md:p-10 space-y-6 glass-effect"
+            style={{
+              backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
+            }}
           >
             {sent ? (
               <div className="text-center py-10">
@@ -107,10 +109,18 @@ export function Contact() {
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Event Type">
-                    <select required className={`${inputCls} appearance-none cursor-pointer`} defaultValue="">
-                      <option value="" disabled className="bg-forest-deep">Select</option>
+                    <select
+                      required
+                      className={`${inputCls} appearance-none cursor-pointer`}
+                      defaultValue=""
+                    >
+                      <option value="" disabled className="bg-forest-deep">
+                        Select
+                      </option>
                       {eventTypes.map((t) => (
-                        <option key={t} value={t} className="bg-forest-deep">{t}</option>
+                        <option key={t} value={t} className="bg-forest-deep">
+                          {t}
+                        </option>
                       ))}
                     </select>
                   </Field>
@@ -138,9 +148,17 @@ export function Contact() {
 
         <footer className="mt-24 pt-10 border-t border-gold/15 flex flex-col md:flex-row items-center justify-between gap-6 text-ivory/60 text-sm">
           <div className="flex items-center gap-3">
-            <img src={logo} alt="" className="h-9 w-9 rounded-full ring-1 ring-gold/30" width={36} height={36} />
+            <img
+              src={logo}
+              alt=""
+              className="h-9 w-9 rounded-full ring-1 ring-gold/30"
+              width={36}
+              height={36}
+            />
             <div>
-              <p className="font-display text-gold-bright tracking-[0.3em]">SOCIAL <span className="font-display text-gold-gradient">BAUG</span></p>
+              <p className="font-display text-gold-bright tracking-[0.3em]">
+                SOCIAL <span className="font-display text-gold-bright">BAUG</span>
+              </p>
               <p className="text-xs">Where nature becomes the setting.</p>
             </div>
           </div>

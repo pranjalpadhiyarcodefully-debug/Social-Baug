@@ -44,17 +44,17 @@ export function Roadmap() {
           </h2>
           <GoldDivider />
           <p className="mx-auto max-w-2xl text-ivory/75 text-lg leading-relaxed">
-            The beginning of a larger vision — a destination that continues to evolve with
-            new experiences, formats and creative collaborations.
+            The beginning of a larger vision — a destination that continues to evolve with new
+            experiences, formats and creative collaborations.
           </p>
         </div>
 
         <div ref={ref} className="relative mt-20">
           {/* vine */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gold/30" />
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-0 md:-translate-x-1/2 bg-gold/30" />
           <motion.div
             style={{ height: lineH }}
-            className="absolute left-4 md:left-1/2 top-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-gold-bright via-gold to-gold-dark shadow-[0_0_15px_rgba(232,201,122,0.8)]"
+            className="absolute left-6 md:left-1/2 top-0 w-[2px] -translate-x-0 md:-translate-x-1/2 bg-gradient-to-b from-gold-bright via-gold to-gold-dark shadow-[0_0_15px_rgba(232,201,122,0.8)]"
           />
 
           <div className="space-y-16">
@@ -65,23 +65,26 @@ export function Roadmap() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8 }}
-                className={`relative grid md:grid-cols-2 gap-6 md:gap-16 items-center ${i % 2 ? "md:[&>*:first-child]:order-2" : ""
-                  }`}
+                className={`relative grid md:grid-cols-2 gap-6 md:gap-16 items-center ${
+                  i % 2 ? "md:[&>*:first-child]:order-2" : ""
+                }`}
               >
-                <div className={`pl-12 md:pl-0 ${i % 2 ? "md:text-left md:pl-16" : "md:text-right md:pr-16"}`}>
+                <div
+                  className={`pl-12 md:pl-0 ${i % 2 ? "md:text-left md:pl-16" : "md:text-right md:pr-16"}`}
+                >
                   <p className="text-gold text-xs tracking-[0.35em] uppercase">{s.year}</p>
                   <h3 className="mt-2 font-display text-2xl md:text-3xl text-ivory">{s.title}</h3>
                   <p className="mt-3 text-ivory/70 leading-relaxed">{s.desc}</p>
                 </div>
                 <div className="hidden md:block" />
 
-                {/* node */}
+                {/* node - always visible and centered */}
                 <motion.span
                   initial={{ scale: 0 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="absolute left-4 md:left-1/2 top-2 -translate-x-1/2 h-4 w-4 rounded-full bg-gold shadow-[0_0_18px_4px_rgba(232,201,122,0.6)]"
+                  className="absolute left-6 md:left-1/2 top-2 translate-x-0 md:-translate-x-1/2 h-4 w-4 rounded-full bg-gold shadow-[0_0_18px_4px_rgba(232,201,122,0.6)] z-10"
                 />
               </motion.div>
             ))}
